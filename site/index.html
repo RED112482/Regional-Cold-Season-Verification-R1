@@ -144,7 +144,13 @@
     .simple-date-nav button{min-height:38px;font-size:18px}
     @media(max-width:800px){.verify-controls{grid-template-columns:1fr}.verify-date-control{min-width:0}}
     @media(max-width:950px){.verify-grid{grid-template-columns:1fr}.verify-summary{grid-template-columns:1fr 1fr}}
-  </style>
+  
+.help-dot{display:inline-grid;place-items:center;width:20px;height:20px;padding:0;margin-left:6px;vertical-align:middle;background:#14344a;color:#9ee5ff;border:1px solid #589ac1;border-radius:50%;font:700 13px/1 sans-serif;cursor:pointer}
+.help-dot:hover,.help-dot:focus-visible,.help-dot[aria-expanded=true]{background:#99e2ff;color:#071929}
+#helpCard{position:fixed;inset:auto;margin:0;box-sizing:border-box;width:min(320px,100vw - 24px);max-height:calc(100dvh - 24px);overflow:auto;padding:14px 16px;background:#102638;color:#e3f1fc;border:1px solid #5186a6;border-radius:12px;box-shadow:0 10px 32px #0009;font:13px/1.55 Poppins,sans-serif}
+#helpTitle{display:block;color:#99e2ff;margin:0 22px 6px 0}
+#helpCard button{float:right;color:inherit;background:none;border:0;font-size:20px;cursor:pointer;padding:0 2px}
+</style>
 </head>
 <body>
 <div class="app">
@@ -164,8 +170,8 @@
     <button class="tab" data-tab="frost">PoT Frost Visualizer</button>
 <button class="tab" data-tab="exclusions">Observation Exclusion</button></nav>
 <section id="exclusionsPage" class="page" style="overflow:auto;align-content:start;padding:20px"><div style="max-width:600px;margin:auto;width:100%">      <div class="section">
-        <div class="section-title">Observation Exclusions</div>
-        <div class="small">Exclude a station from all observation-based maps and calculations, including Season Products. Forecast grids are unchanged. Select a station below to restore it. Exclusions are saved on this browser until restored or cleared.</div>
+        <div class="section-title">Observation Exclusions<button class="help-dot" type="button" aria-label="About Observation Exclusions" aria-controls="helpCard" aria-expanded="false" data-topic="167">?</button></div>
+<div class="small">Saved in this browser. Click a station to restore it.</div>
         <div style="display:flex;gap:6px;margin-top:8px">
           <input id="freqExcludeInput" type="text" placeholder="Station ID (e.g. NLOF1)" autocomplete="off" style="min-width:0;flex:1;background:#111d28;border:1px solid #41566b;color:#e8f2fa;border-radius:6px;padding:7px 8px;font-family:Poppins,sans-serif">
           <button id="freqExcludeAdd" class="chip" type="button">EXCLUDE</button>
@@ -176,7 +182,7 @@
 
   <section id="frequencyPage" class="page map-page active">
     <aside class="side">
-      <div class="section"><div class="section-title">Threshold / Product Preset</div>
+      <div class="section"><div class="section-title">Threshold / Product Preset<button class="help-dot" type="button" aria-label="About Threshold / Product Preset" aria-controls="helpCard" aria-expanded="false" data-topic="179">?</button></div>
         <div class="preset-grid">
           <button class="preset" data-mode="frost">Frost screen<small>Min T ≤37°F proxy</small></button>
           <button class="preset active" data-mode="freeze">Freeze<small>Min T ≤32°F</small></button>
@@ -192,7 +198,7 @@
         </div>
         <div id="thresholdDescription" class="small" style="margin-top:6px">Counts Sep–May days where the county observation reached 32°F or lower.</div>
       </div>
-      <div class="section"><div class="section-title">Zone Filter</div><div id="freqCwaChips" class="chips"></div><label class="toggle"><input id="showCounts" type="checkbox" checked> Show numeric zone counts</label><label class="toggle"><input id="showStations" type="checkbox" checked> Show observation sites</label></div>
+      <div class="section"><div class="section-title">Zone Filter<button class="help-dot" type="button" aria-label="About Zone Filter" aria-controls="helpCard" aria-expanded="false" data-topic="195">?</button></div><div id="freqCwaChips" class="chips"></div><label class="toggle"><input id="showCounts" type="checkbox" checked> Show numeric zone counts</label><label class="toggle"><input id="showStations" type="checkbox" checked> Show observation sites</label></div>
 
 
 
@@ -203,13 +209,13 @@
 
 
 
-      <div class="section"><div class="section-title">Season Timeline</div>
+      <div class="section"><div class="section-title">Season Timeline<button class="help-dot" type="button" aria-label="About Season Timeline" aria-controls="helpCard" aria-expanded="false" data-topic="206">?</button></div>
         <div class="timeline-mode"><div class="timeline-date" style="margin-left:0">AS OF</div><div id="timelineDate" class="timeline-date">—</div></div>
         <div class="timeline-nav simple-date-nav"><button id="timelinePrev" type="button" aria-label="Previous date">◀</button><button id="timelineNext" type="button" aria-label="Next date">▶</button></div>
         <div class="metric-switch">
-          <div class="metric-switch-head"><span>Map View</span><strong id="freqMetricLabel">CUMULATIVE HITS</strong></div>
+          <div class="metric-switch-head"><span>Map View<button class="help-dot" type="button" aria-label="About Map View" aria-controls="helpCard" aria-expanded="false" data-topic="210">?</button></span><strong id="freqMetricLabel">CUMULATIVE HITS</strong></div>
           <div class="period-toggle" style="margin-top:6px"><button id="freqCountView" class="period-btn active">CUMULATIVE HITS</button><button id="freqSinceView" class="period-btn">DAYS SINCE LAST HIT</button></div>
-          <div id="lastHitNote" class="last-hit-note">Counts and recency are calculated through the selected date.</div>
+<div hidden id="lastHitNote"></div>
         </div>
       </div>
       <div class="section"><div class="section-title">Season Summary</div><div class="summary-grid"><div class="card"><span>Season</span><strong id="freqSeason">—</strong></div><div class="card"><span>Threshold</span><strong id="freqThreshold">—</strong></div><div class="card"><span id="freqMaxLabel">Highest zone count</span><strong id="freqMax">—</strong></div><div class="card"><span id="freqCountiesLabel">Zones with ≥1</span><strong id="freqCounties">—</strong></div></div></div>
@@ -221,15 +227,15 @@
   <section id="productsPage" class="page map-page">
     <aside class="side">
       <div class="section"><div class="section-title">Forecast Office</div><div id="productCwaChips" class="chips"></div><div id="productSeasonCount" class="small" style="margin-top:7px">MOB cold-season VTEC events</div></div>
-      <div class="section"><div class="section-title">Product Types</div><div id="productFilters" class="product-controls"></div><div class="small" style="margin-top:7px"><b>ETN mode:</b> only the selected ETN is drawn on the map.</div></div>
+      <div class="section"><div class="section-title">Product Types<button class="help-dot" type="button" aria-label="About Product Types" aria-controls="helpCard" aria-expanded="false" data-topic="224">?</button></div><div id="productFilters" class="product-controls"></div></div>
       <div class="section">
-        <div class="section-title">Map Display</div><div class="period-toggle"><button id="productEventMode" class="period-btn active" type="button">EVENT VERIFICATION</button><button id="productCountMode" class="period-btn" type="button">ZONE COUNTS</button></div><label class="toggle"><input type="checkbox" id="zoneOnly"> Zone verification · hide observations</label><div id="zoneSummary" class="small" aria-live="polite"></div><div class="section-title" style="margin-top:9px">Zone Product Counter</div>
+        <div class="section-title">Map Display<button class="help-dot" type="button" aria-label="About Map Display" aria-controls="helpCard" aria-expanded="false" data-topic="226">?</button></div><div class="period-toggle"><button id="productEventMode" class="period-btn active" type="button">EVENT VERIFICATION</button><button id="productCountMode" class="period-btn" type="button">ZONE COUNTS</button></div><label class="toggle"><input type="checkbox" id="zoneOnly"> Zone verification · hide observations</label><div id="zoneSummary" class="small" aria-live="polite"></div><div class="section-title" style="margin-top:9px">Zone Product Counter<button class="help-dot" type="button" aria-label="About Zone Product Counter" aria-controls="helpCard" aria-expanded="false" data-topic="228">?</button></div>
         <select id="productCounterType" style="width:100%;background:#111d28;border:1px solid #41566b;color:#e8f2fa;border-radius:6px;padding:7px 8px;font-family:Poppins,sans-serif"></select>
-        <div class="small" style="margin-top:6px">Affected zones are highlighted directly on the map. The number is the count of distinct seasonal VTEC events; click a zone to see issue dates. Updates/amendments to the same ETN count once.</div>
+
         <div id="productCounterStatus" class="small" style="margin-top:7px;color:#9fc5d9;font-weight:700">Loading event polygons…</div>
       </div>
       <div class="section"><div class="section-title">Events</div><div id="eventList" class="event-list"><div class="small">Loading live VTEC events…</div></div></div>
-      <div class="section"><div class="section-title">Event Verification</div><div id="eventDetail" class="event-detail">Select an event. Verification uses observations valid inside the single VTEC event window, even when it crosses midnight.</div><div class="supp-toggle-grid">
+      <div class="section"><div class="section-title">Event Verification<button class="help-dot" type="button" aria-label="About Event Verification" aria-controls="helpCard" aria-expanded="false" data-topic="232">?</button></div><div id="eventDetail" class="event-detail">Select an event. Verification uses observations valid inside the single VTEC event window, even when it crosses midnight.</div><div class="supp-toggle-grid">
           <label class="toggle"><input id="showCoopSupplement" type="checkbox" checked> COOP daily lows</label>
           <label class="toggle"><input id="showRwisSupplement" type="checkbox" checked> RWIS exact-window</label>
           <label class="toggle"><input id="showUscrnSupplement" type="checkbox" checked> USCRN exact-window</label>
@@ -240,7 +246,7 @@
           <label class="toggle"><input id="showVerificationLabels" type="checkbox" checked> Show values + HIT/MISS on map</label>
           <label class="toggle"><input id="showVerificationDuration" type="checkbox"> Show duration in criteria</label>
         </div>
-        <div id="pointSourceSummary" class="small" style="margin:5px 0 8px;color:#9fc5d9;font-weight:700">METAR 0 · COOP 0 · RWIS 0 · USCRN 0 · DCP 0 · CWOP 0</div><div id="pointTotals" class="product-summary"><div class="card"><span>Relevant verified points</span><strong id="eventCountyCount">—</strong></div><div class="card"><span>HIT / MISS</span><strong id="eventHitCount">—</strong></div></div><div id="pointList" class="point-list"></div><div class="point-note">Primary verification queries all available IEM airport ASOS/AWOS/METAR sites across the selected CWA during the exact VTEC valid period, merging the static catalog with current IEM state-network metadata. For temperature hazards it uses the colder of the instantaneous temperature and any METAR-reported 6-hour minimum, preventing valid lows from being missed. IEM station metadata supplies plotted coordinates; RWIS and other supplemental networks add additional surface coverage when available. All usable networks use the same verification colors: green = threshold hit inside the issued hazard, yellow = issued hazard but threshold not hit, and red = threshold hit outside the issued hazard. COOP uses a 24-hour low; RWIS/USCRN/DCP use the exact VTEC window when available. DCP sites are included only when an air-temperature (TA) series is available. Synoptic Mesonet/CWOP stations are also included; for Frost Advisory they use station T/Td/wind plus a nearby-in-time METAR sky-cover proxy when available. Stations across the entire CWA are checked. All available sites are drawn for auditing. Stations that neither meet the criterion nor fall inside the selected hazard are shown neutrally in gray with only their observed value; criterion hits outside the selected hazard remain red. Frost Advisory verification is driven only by observed-condition PotFrost: PF ≥40 verifies (green inside the advisory / red outside), while PF <40 inside the advisory is yellow. Stations without enough T/Td/wind or a reasonably close sky observation remain gray and do not count as a verification result. A station's own sky is preferred; otherwise the closest usable sky observation in the event window is used.</div></div>
+        <div id="pointSourceSummary" class="small" style="margin:5px 0 8px;color:#9fc5d9;font-weight:700">METAR 0 · COOP 0 · RWIS 0 · USCRN 0 · DCP 0 · CWOP 0</div><div id="pointTotals" class="product-summary"><div class="card"><span>Relevant verified points</span><strong id="eventCountyCount">—</strong></div><div class="card"><span>HIT / MISS</span><strong id="eventHitCount">—</strong></div></div><div id="pointList" class="point-list"></div></div>
       <div id="warningBox2" class="warning"></div>
     </aside>
     <div class="map-wrap"><div id="productsMap" class="map"></div><div id="status2" class="status"></div></div>
@@ -249,7 +255,7 @@
   <section id="forecastPage" class="page map-page forecast-page">
     <aside class="side">
       <div class="section"><div class="section-title">Forecast Office</div><div id="forecastCwaChips" class="chips"></div></div>
-      <div class="section"><div class="section-title">NDFD Overnight Guidance</div>
+      <div class="section"><div class="section-title">NDFD Overnight Guidance<button class="help-dot" type="button" aria-label="About NDFD Overnight Guidance" aria-controls="helpCard" aria-expanded="false" data-topic="252">?</button></div>
         <div id="forecastPeriodButtons" class="period-toggle forecast-five">
           <button class="period-btn active" data-forecast-period="day1">TONIGHT</button>
           <button class="period-btn" data-forecast-period="day2">TOMORROW NIGHT</button>
@@ -263,14 +269,14 @@
           <label class="toggle"><input id="showForecastApt" type="checkbox"> MinApT color field</label>
           <label class="toggle"><input id="showForecastCounties" type="checkbox" checked> NWS zone product highlights</label>
         </div>
-        <div id="forecastContourNote" class="forecast-note" style="margin-top:5px">MinT and MinApT color fields use the attached temperature palette; one filled field is shown at a time. NWS zone product screening requires approximately 50% zone coverage.</div>
+
       </div>
-      <div class="section"><div class="section-title">Proposed Product Layers</div><div id="forecastProductFilters" class="product-controls"></div>
+      <div class="section"><div class="section-title">Proposed Product Layers<button class="help-dot" type="button" aria-label="About Proposed Product Layers" aria-controls="helpCard" aria-expanded="false" data-topic="268">?</button></div><div id="forecastProductFilters" class="product-controls"></div>
         <div class="metric-switch">
-          <div class="metric-switch-head"><span>Zone coverage needed</span><strong id="forecastCoverageValue">50%</strong></div>
+          <div class="metric-switch-head"><span>Zone coverage needed<button class="help-dot" type="button" aria-label="About Zone coverage needed" aria-controls="helpCard" aria-expanded="false" data-topic="270">?</button></span><strong id="forecastCoverageValue">50%</strong></div>
           <input id="forecastCoverageSlider" type="range" min="10" max="100" step="5" value="50">
           <div class="metric-endpoints"><span>10%</span><span>100%</span></div>
-          <div class="last-hit-note">A forecast zone must meet or exceed this areal coverage before a hazard is proposed.</div>
+
         </div>
       </div>
       <div class="section"><div class="section-title">Guidance Summary</div>
@@ -282,7 +288,7 @@
         </div>
       </div>
       <div class="section"><div class="section-title">Product Screening</div><div id="forecastGuidanceList" class="guidance-list"><div class="small">Loading forecast guidance…</div></div></div>
-      <div class="section forecast-note"><b>Guidance only:</b> both filled fields use NOAA/NWS NDFD values with the attached temperature color palette. MinT comes from the official NDFD minimum-temperature forecast; MinApT is derived from official hourly NDFD Apparent Temperature over the labeled 6 PM–6 AM overnight period. NWS zone product highlights remain the primary screening layer and require approximately 50% zone-area coverage from the raw NDFD sample field. Nights 3–5 are longer-range product signals rather than issuance-timing recommendations.</div>
+<div class="small">Forecast guidance only · Check official products for issued hazards.</div>
     </aside>
     <div class="map-wrap"><div id="forecastMap" class="map"></div><div id="status3" class="status"></div></div>
   </section>
@@ -290,7 +296,7 @@
   <section id="frostPage" class="page map-page frost-page">
     <aside class="side">
       <div class="section"><div class="section-title">Forecast Office</div><div id="frostCwaChips" class="chips"></div></div>
-      <div class="section"><div class="section-title">NDFD Overnight Frost Potential</div>
+      <div class="section"><div class="section-title">NDFD Overnight Frost Potential<button class="help-dot" type="button" aria-label="About NDFD Overnight Frost Potential" aria-controls="helpCard" aria-expanded="false" data-topic="293">?</button></div><div class="small">Derived frost categories · No official probabilities</div>
         <div id="frostPeriodButtons" class="period-toggle forecast-five">
           <button class="period-btn active" data-frost-period="day1">TONIGHT</button>
           <button class="period-btn" data-frost-period="day2">TOMORROW NIGHT</button>
@@ -300,10 +306,10 @@
         </div>
         <div id="frostUpdated" class="forecast-updated">Loading frost-potential guidance…</div>
       </div>
-      <div class="section"><div class="section-title">Method</div>
-        <div class="forecast-note"><b>Derived guidance:</b> follows the ForecastBuilder / University of Kentucky frost decision tree hour by hour using NDFD temperature, dewpoint, dewpoint depression, wind speed, and sky cover. The original 20/45/100 output is mapped here to Patchy 20 / Areas 40 / Widespread 70. It is not an official NWS probability or hazard product.</div>
-      </div>
-      <div class="section"><div class="section-title">NWS Zone Coverage</div>
+
+
+
+      <div class="section"><div class="section-title">NWS Zone Coverage<button class="help-dot" type="button" aria-label="About NWS Zone Coverage" aria-controls="helpCard" aria-expanded="false" data-topic="306">?</button></div>
         <div class="forecast-summary">
           <div class="card"><span>Zones ≥50% possible</span><strong id="frostPossibleCount">—</strong></div>
           <div class="card"><span>Zones ≥50% areas+</span><strong id="frostAreasCount">—</strong></div>
@@ -784,7 +790,7 @@ function syncZoneView(){
       .bindTooltip(detail,{sticky:true,className:'county-tip'}).bindPopup(detail).addTo(layer);
   }
   const count=k=>scores.filter(x=>x.code===k).length;
-  summary.textContent=scores.filter(x=>x.issued).length+' issued zones · '+count('hit')+' hit · '+count('fail')+' not hit · '+count('unknown')+' unverified · '+count('miss')+' outside hits. One qualifying observation verifies a zone. Issuance refers to the selected ETN only.';
+  summary.textContent=scores.filter(x=>x.issued).length+' issued zones · '+count('hit')+' hit · '+count('fail')+' not hit · '+count('unknown')+' unverified · '+count('miss')+' outside hits. Selected ETN only.';
   state.zoneLegend=L.control({position:'bottomright'});
   state.zoneLegend.onAdd=()=>{
     const d=L.DomUtil.create('div','legend');
@@ -1523,6 +1529,94 @@ function showWarnings(w){['warningBox1','warningBox2'].forEach(id=>{const el=doc
 function setStatus(which,msg,error,hide){const el=document.getElementById(which==='products'?'status2':'status1');el.textContent=msg;el.classList.toggle('error',!!error);el.classList.add('show');if(hide)setTimeout(()=>el.classList.remove('show'),hide)}
 function minFinite(a,b){if(isNum(a)&&isNum(b))return Math.min(a,b);return isNum(a)?a:isNum(b)?b:null}function minArray(a){const v=(a||[]).filter(isNum);return v.length?Math.min(...v):null}function isNum(v){return typeof v==='number'&&Number.isFinite(v)}function fmt(v){return isNum(v)?v.toFixed(1):'—'}function err(e){return e&&e.message?e.message:String(e||'Unknown error')}function esc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;')}
 function addDate(s,days){const p=s.split('-').map(Number),d=new Date(Date.UTC(p[0],p[1]-1,p[2]+days));return d.toISOString().slice(0,10)}
+</script>
+<div id="helpCard" popover="auto" role="region" aria-labelledby="helpTitle"><button type="button" aria-label="Close help" popovertarget="helpCard" popovertargetaction="hide">×</button><strong id="helpTitle"></strong><div id="helpBody"></div></div>
+<script>
+(()=>{
+ const topics={
+ "167": [
+  "Observation Exclusions",
+  "Enter a station ID to omit it from frequency and event verification in this browser. Click an excluded ID to restore it. Clear All restores every station. Forecast grids stay unchanged."
+ ],
+ "179": [
+  "Threshold / Product Preset",
+  "A zone counts once per day if any included station meets the threshold. The frost screen uses minimum temperature alone. Frost Advisory verification also considers moisture, wind and clouds."
+ ],
+ "195": [
+  "Zone Filter",
+  "Choose an office or show all offices. Hide site markers or zone numbers to simplify the map. Hidden sites still count."
+ ],
+ "206": [
+  "Season Timeline",
+  "Move the slider or use the arrows to look back through the season. Counts start September 1 and include the selected date."
+ ],
+ "210": [
+  "Map View",
+  "Cumulative Hits counts qualifying days. Days Since Last Hit measures time from the most recent hit to the selected date. “Not met” means no hit yet this season."
+ ],
+ "224": [
+  "Product Types",
+  "Choose which products appear in the event list. Each event tracking number (ETN) groups updates for one event. Select an event to see its footprint."
+ ],
+ "226": [
+  "Map Display",
+  "Event Verification shows individual observations. Turn on Zone verification to hide points. One qualifying observation makes a zone a hit. Green means issued and met, yellow means issued and unmet, and red means met outside the selected ETN. Gray issued zones lack usable data."
+ ],
+ "228": [
+  "Zone Product Counter",
+  "Select a product to count distinct events per forecast zone this season. Updates to one ETN count once. Click a zone to see issue dates."
+ ],
+ "232": [
+  "Event Verification",
+  "The viewer checks the selected event across the office area. METAR uses the colder of reported temperatures and six-hour lows. COOP uses a 24-hour low that can extend beyond the event. Other enabled networks use the event window when available. Frost needs a PotFrost score of 40 or higher and may use nearby METAR cloud observations."
+ ],
+ "252": [
+  "NDFD Overnight Guidance",
+  "Choose a night and one color field. MinT is the official minimum temperature forecast. MinApT is the lowest hourly apparent temperature from 6 PM to 6 AM. Zone highlights can overlay either field."
+ ],
+ "268": [
+  "Proposed Product Layers",
+  "Choose which potential hazards to highlight. These are screening suggestions. Nights 3–5 give an early signal and do not specify when to issue a product."
+ ],
+ "270": [
+  "Zone coverage needed",
+  "Set the share of a zone’s sampled forecast area that must meet criteria. At 50%, at least half must qualify. Lower the slider to include more localized threats."
+ ],
+ "293": [
+  "NDFD Overnight Frost Potential",
+  "The ForecastBuilder / University of Kentucky method checks hourly temperature, dewpoint, dewpoint depression, wind and cloud cover. The viewer maps scores of 20, 45 and 100 to Patchy (20), Areas (40) and Widespread (70). These are categories, not probabilities."
+ ],
+ "306": [
+  "NWS Zone Coverage",
+  "The first count includes zones where at least half the area has possible frost. The second uses the same coverage for Areas or Widespread frost."
+ ]
+};
+ const card=document.getElementById('helpCard');
+ let active;
+ function close(){if(card.matches(':popover-open'))card.hidePopover()}
+ card.addEventListener('beforetoggle',e=>{
+   if(e.newState==='closed'&&active){active.setAttribute('aria-expanded','false');active=null}
+ });
+ document.querySelectorAll('.help-dot').forEach(btn=>{
+   btn.setAttribute('popovertarget','helpCard');
+   btn.addEventListener('click',e=>{
+     e.preventDefault();
+     if(active===btn)return close();
+     close();
+     const [title,body]=topics[btn.dataset.topic];
+     document.getElementById('helpTitle').textContent=title;
+     document.getElementById('helpBody').textContent=body;
+     active=btn;
+     btn.setAttribute('aria-expanded','true');
+     card.showPopover({source:btn});
+     const r=btn.getBoundingClientRect(),h=card.offsetHeight;
+     card.style.left=Math.max(12,Math.min(innerWidth-card.offsetWidth-12,r.left-12))+'px';
+     card.style.top=Math.max(12,r.bottom+h+20<=innerHeight?r.bottom+8:Math.min(innerHeight-h-12,r.top-h-8))+'px';
+   });
+ });
+ window.addEventListener('resize',close);
+ document.addEventListener('scroll',e=>{if(!card.contains(e.target))close()},true);
+})();
 </script>
 </body>
 </html>
